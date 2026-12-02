@@ -1,71 +1,61 @@
-DevSecOps CI Pipeline
-=====================
+# DevSecOps CI Pipeline
 
-This repository demonstrates a fully functional DevSecOps Continuous Integration (CI) pipeline using GitHub Actions. It integrates static code analysis, secret scanning, unit testing, and dependency vulnerability scanning using open-source tools.
+A Python-focused continuous integration pipeline using GitHub Actions, with automated testing and security-oriented checks integrated into the development workflow.
 
-📌 Project Overview
--------------------
+## Overview
 
-*   **Language:** Python
-*   **CI/CD:** GitHub Actions
-*   **Security Tools:** SonarCloud, Gitleaks, Snyk
-*   **Testing Framework:** Pytest
+The repository demonstrates how code quality, secret detection, dependency vulnerability checks, and unit tests can be incorporated into CI rather than being left until release time.
 
-🛠️ Tools Used
---------------
+## Technology stack
 
-*   GitHub Actions
-*   SonarCloud (Code Quality & Static Analysis)
-*   Gitleaks (Secrets Detection)
-*   Snyk (Vulnerability Scanning)
-*   Pytest (Unit Testing)
+| Area | Tool |
+|---|---|
+| CI orchestration | GitHub Actions |
+| Application language | Python |
+| Unit testing | Pytest |
+| Static analysis / code quality | SonarCloud |
+| Secret scanning | Gitleaks |
+| Dependency vulnerability scanning | Snyk |
 
-📋 Steps to Run Locally
------------------------
+## Pipeline stages
 
-1.  Clone the repository:
+The documented workflow covers:
 
-    git clone https://github.com/trivediayush/devsecops-ci-pipeline.git
-    cd devsecops-ci-pipeline
+1. Check out the repository.
+2. Set up the Python environment and install dependencies.
+3. Run unit tests with Pytest.
+4. Run the SonarCloud analysis.
+5. Scan for exposed secrets with Gitleaks.
+6. Check dependencies with Snyk.
 
-3.  Install dependencies:
+## Run checks locally
 
-    pip install -r requirements.txt
+Install the project dependencies, then run the tests:
 
-5.  Run unit tests:
+```bash
+pip install -r requirements.txt
+pytest tests/
+```
 
-    pytest tests/
+Optional security checks documented by the project:
 
-7.  Optional: Run security scans locally
+```bash
+gitleaks detect --source . --config .gitleaks.toml
+snyk test
+```
 
-*   Gitleaks: `gitleaks detect --source . --config .gitleaks.toml`
-*   Snyk: `snyk test`
+These commands may require the corresponding tools and credentials to be installed and configured.
 
+## Visual evidence
 
-📈 CI Pipeline Stages
----------------------
+The repository includes pipeline and output images under the `images/` directory. See those assets for the visual representation of the workflow.
 
-1.  Code Checkout
-2.  Python Environment Setup
-3.  Install Dependencies
-4.  Run Unit Tests
-5.  SonarCloud Scan
-6.  Gitleaks Secret Scan
-7.  Snyk Vulnerability Scan
+## What this project demonstrates
 
-🧭 Architecture Diagram
------------------------
+- Integrating automated tests into CI.
+- Adding code-quality checks to pull-request or build workflows.
+- Detecting accidentally committed secrets.
+- Checking dependencies for known vulnerabilities.
+- Treating security checks as part of the delivery pipeline.
 
-<img src="images/devsecops.png">
-
-🧭 Output Images
------------------------
-
-<img src="images/output0.png">
-<img src="images/output1.png">
-<img src="images/output2.png">
-
-👤 Author
------------------------
-
-# Ayush Trivedi
+> Tool presence in a workflow is not, by itself, a guarantee that an application is secure. Review current scan results, tool configuration, and CI run history when evaluating the pipeline.
